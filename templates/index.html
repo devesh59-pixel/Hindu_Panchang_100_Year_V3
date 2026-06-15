@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PanchangX V3 — 100 Year Hindu Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+<canvas id="bg"></canvas><div class="orb o1"></div><div class="orb o2"></div>
+<header class="topbar glass">
+  <div><div class="brand">☀ Panchang<span>X</span> <em>V3</em></div><div class="sub">100-Year Hindu Panchang Intelligence Platform</div></div>
+  <div class="actions"><button id="langBtn" class="ghost">हिंदी</button><button id="gpsBtn" class="ghost">◎ GPS</button><div class="live"><i></i>Ephemeris engine</div></div>
+</header>
+
+<main class="shell">
+<section class="hero glass">
+  <div><p class="eyebrow">2026 → 2125 • LOCATION AWARE</p><h1>One century of<br><span>Hindu time intelligence.</span></h1>
+  <p class="desc">Tithi, Nakshatra, Yoga, Karana, Muhurta windows, Choghadiya, Panchaka, Bhadra, Sankranti, lunar illumination and planetary positions — calculated on demand.</p></div>
+  <div class="controls">
+    <label>Location<select id="city">{% for name,point in cities.items() %}<option value="{{point[0]}},{{point[1]}}" {% if name=="Lucknow" %}selected{% endif %}>{{name}}</option>{% endfor %}<option value="custom">Custom GPS</option></select></label>
+    <label>Year<select id="year">{% for y in range(year_min,year_max+1) %}<option value="{{y}}" {% if y==default_year %}selected{% endif %}>{{y}}</option>{% endfor %}</select></label>
+    <label>Month<select id="month">{% set months=['January','February','March','April','May','June','July','August','September','October','November','December'] %}{% for m in range(1,13) %}<option value="{{m}}" {% if m==default_month %}selected{% endif %}>{{months[m-1]}}</option>{% endfor %}</select></label>
+    <button id="go">Calculate Month</button>
+  </div>
+</section>
+
+<section class="ticker glass">
+  <div><b id="range">100 YEARS</b><span>2026–2125</span></div>
+  <div><b id="loc">Lucknow</b><span>Selected location</span></div>
+  <div><b>Lahiri</b><span>Sidereal ayanamsa</span></div>
+  <div><b>On-demand</b><span>Fast cached engine</span></div>
+  <button id="overviewBtn" class="ghost">Year Overview</button>
+</section>
+
+<section class="searchbar glass">
+  <div><b>Search the selected year</b><span>Ekadashi, Purnima, Sankranti, Panchaka, Bhadra, Masa...</span></div>
+  <input id="searchInput" placeholder="Search Panchang events">
+  <button id="searchBtn">Search</button>
+</section>
+
+<section class="summary" id="summary"></section>
+
+<section class="calendar-wrap glass">
+  <div class="calendar-title"><div><p class="eyebrow">MONTH VIEW</p><h2 id="monthTitle">Loading...</h2></div><div class="legend"><span><i class="d orange"></i>Highlight</span><span><i class="d green"></i>Today</span></div></div>
+  <div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div id="calendar" class="calendar"></div>
+  <div id="loading" class="loading"><div class="spinner"></div><span>Calculating astronomical positions...</span></div>
+</section>
+
+<section id="results" class="panel glass hidden"><div class="panel-head"><div><p class="eyebrow">SEARCH</p><h2 id="resultTitle">Results</h2></div><button class="ghost" id="closeResults">Close</button></div><div id="resultGrid" class="result-grid"></div></section>
+<section id="overview" class="panel glass hidden"><div class="panel-head"><div><p class="eyebrow">YEAR OVERVIEW</p><h2 id="overviewTitle">Year</h2></div><button class="ghost" id="closeOverview">Close</button></div><div id="overviewGrid" class="overview-grid"></div></section>
+
+<aside id="drawer" class="drawer glass">
+<button id="closeDrawer" class="close">×</button><p class="eyebrow">DAILY PANCHANG</p><h2 id="drawerDate">Select a date</h2>
+<div id="festivalHero"></div><div id="moonCard"></div><div id="drawerBody" class="details"></div>
+<h3>Day Choghadiya</h3><div id="choghadiya" class="chips"></div>
+<h3>Planetary positions</h3><div id="planets" class="planet-grid"></div>
+</aside>
+</main>
+<script src="{{ url_for('static',filename='app.js') }}"></script>
+</body></html>
