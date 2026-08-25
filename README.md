@@ -48,6 +48,37 @@ Open:
 
 http://127.0.0.1:5000
 
+## Deploy to Vercel
+
+This repository is pre-configured for 1-click deployment on [Vercel](https://vercel.com).
+
+### Option 1: Via Vercel Web Dashboard (Recommended)
+1. Push your code to your GitHub repository:
+   ```bash
+   git add .
+   git commit -m "Configure Vercel deployment"
+   git push origin main
+   ```
+2. Go to your [Vercel Dashboard](https://vercel.com/dashboard) and click **"Add New..."** -> **"Project"**.
+3. Import your GitHub repository (`Hindu_Panchang_100_Year_V3`).
+4. Keep the default settings (Framework Preset: *Other*, Root Directory: `./`).
+5. Click **"Deploy"**.
+
+### Option 2: Via Vercel CLI
+1. Install Vercel CLI globally (if not already installed):
+   ```bash
+   npm i -g vercel
+   ```
+2. In the project root directory, run:
+   ```bash
+   vercel
+   ```
+3. To deploy to production:
+   ```bash
+   vercel --prod
+   ```
+
+
 ## Important accuracy notes
 The core astronomical values are generated dynamically with Swiss Ephemeris and Lahiri sidereal mode.
 

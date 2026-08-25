@@ -1,10 +1,16 @@
+import os
 from flask import Flask, render_template, request, jsonify
 from datetime import date, datetime
 from calendar import monthrange
 from functools import lru_cache
 from panchang_engine import calculate_panchang, calculate_month_summary
 
-app = Flask(__name__)
+base_dir = os.path.abspath(os.path.dirname(__file__))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(base_dir, "templates"),
+    static_folder=os.path.join(base_dir, "static")
+)
 
 START_YEAR = date.today().year
 END_YEAR = START_YEAR + 99
